@@ -1,74 +1,70 @@
- let gameSeq = [];
+
+   let gameSeq = [];
         let userSeq = [];
-
         let started = false;
-        let level =0;  
-        let btns =["red","green","yellow","purple"];
-
+        let level = 0;  
+        let btns = ["red", "green", "yellow", "purple"];
         let h2 = document.querySelector("h2");
 
-        document.addEventListener("keypress", function() {
-            if(started  == false) {
-                console.log("game started"); 
-                started = true; 
+        document.addEventListener("keypress", startGame);
+        document.addEventListener("touchstart", function() {
+            if(!started) startGame();
+        }, {passive: true});
 
+        function startGame() {
+            if(started == false) {
+                started = true; 
                 levelUp();
             }
-        }); 
-        
+        }
+
         function btnflash(btn) {
             btn.classList.add("flash");
-            setTimeout(function() {
-                btn.classList.remove('flash');
-            },250);
+            setTimeout(() => btn.classList.remove('flash'), 250);
         } 
 
         function userflash(btn) {
             btn.classList.add("userflash");
-            setTimeout(function() {
-                btn.classList.remove('userflash');
-            },250);
+            setTimeout(() => btn.classList.remove('userflash'), 250);
         }
 
         function levelUp() { 
-            userSeq=[];
+            userSeq = [];
             level++;
             h2.innerText = `Level ${level}`;  
 
-            let randIdx = Math.floor(Math.random() * 3);
+            let randIdx = Math.floor(Math.random() * 4);
             let randColor = btns[randIdx];
-            let randbtn = document.querySelector(`.${randColor}`); 
+            let randbtn = document.getElementById(randColor); 
+            
             gameSeq.push(randColor);
-            console.log(gameSeq);
-            btnflash(randbtn);
+            setTimeout(() => btnflash(randbtn), 500);
         }  
 
         function btnPress() {  
+            if(!started) return;
             let btn = this;
             userflash(btn); 
-
-            userColor = btn.getAttribute("id");
+            let userColor = btn.getAttribute("id");
             userSeq.push(userColor); 
-            check(userSeq.length-1);
+            check(userSeq.length - 1);
         } 
-        let allBtns = document.querySelectorAll(".btn");
-        for(btn of allBtns) {
-            btn.addEventListener("click",btnPress);
-        }   
+
+        document.querySelectorAll(".btn").forEach(btn => {
+            btn.addEventListener("click", btnPress);
+        });
 
         function check(idx) {
-           if(userSeq[idx] === gameSeq[idx]) {
-            if(userSeq.length == gameSeq.length) {
-                setTimeout(levelUp,1000)
+            if(userSeq[idx] === gameSeq[idx]) {
+                if(userSeq.length == gameSeq.length) {
+                    setTimeout(levelUp, 1000);
+                }
+            } else {
+                h2.innerHTML = `Game Over! Score: <b>${level}</b><br>Press any key to Restart`;  
+                document.body.style.backgroundColor = "red";
+                setTimeout(() => document.body.style.backgroundColor = "#f0f2f5", 150);
+                reset();
             }
-           } else {
-            h2.innerHTML = `Game Over! Your score was <b> ${level}. </b> <br> Press any key to start.`;  
-            document.querySelector("body").style.backgroundColor = "red";
-            setTimeout(function() {
-                document.querySelector("body").style.backgroundColor = "white";
-            },150);
-            reset();
-           }
         } 
 
         function reset() {

@@ -1,32 +1,87 @@
-body {
+         :root {
+            --bg-color: #f0f2f5;
+            --text-color: #2d3436;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
             text-align: center;
-        } 
-        .btn {
-            height: 200px;
-            width: 200px;
-            border-radius: 20%;
-            border: 10px solid black; 
-            margin: 2.5rem;
-        } 
-        .btn-container {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
             display: flex;
+            flex-direction: column;
+            align-items: center;
             justify-content: center;
-        }  
-        .red {
-            background-color: #d95980;
+            min-height: 100vh;
+            transition: background-color 0.2s;
         } 
-        .green{
-            background-color: #63aac0;
-        } 
-        .yellow {
-            background-color: #f99b45;
-        } 
-        .purple {
-            background-color: #819ff9;
-        } 
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            color: #6c5ce7;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+
+        .btn-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+              box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            height: 150px;
+            width: 150px;
+            border-radius: 20%;
+            border: 8px solid #2d3436; 
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: rgba(255,255,255,0.5);
+        }
+
+        @media (min-width: 600px) {
+            .btn {
+                height: 200px;
+                width: 200px;
+            }
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        
+        .red { background-color: #ff7675; box-shadow: 0 8px #d63031; }
+        .green { background-color: #55efc4; box-shadow: 0 8px #00b894; }
+        .yellow { background-color: #ffeaa7; box-shadow: 0 8px #fdcb6e; }
+        .purple { background-color: #a29bfe; box-shadow: 0 8px #6c5ce7; }
+
         .flash {
-            background-color: white;
-        } 
+            background-color: white !important;
+            transform: scale(1.05);
+            box-shadow: 0 0 40px white;
+        }
+
         .userflash {
-            background-color: greenyellow;
+            background-color: #00ff00 !important;
+            transform: scale(0.95);
+        }
+
+        b { 
+            color: #d63031; 
         }
